@@ -20,7 +20,13 @@ export const statusLabels = {
 } as const;
 export type Status = keyof typeof statusLabels;
 
-export type Payment = { dueOn: string; paidOn: string };
+export type Payment = {
+  dueOn: string;
+  paidOn: string;
+  amountCents: number | null;
+  currency: Currency;
+  cycle: Cycle;
+};
 
 export type Membership = {
   id: string;

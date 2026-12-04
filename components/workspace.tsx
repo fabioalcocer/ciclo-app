@@ -14,6 +14,7 @@ import {
 import { Calendar, type CalendarView } from "./calendar";
 import { DeactivateForm, Dialog, MembershipDetails, MembershipForm } from "./membership-dialog";
 import { MembershipList, MembershipMark, type Filter, type MembershipRow } from "./membership-list";
+import { MembershipSpending } from "./membership-spending";
 
 type Screen = "calendar" | "list";
 type Modal =
@@ -281,11 +282,14 @@ export function Workspace({
               />
             </div>
           ) : (
-            <MembershipList
-              rows={rows} filter={filter} search={search} disabled={databaseUnavailable}
-              onFilter={setFilter} onSearch={setSearch} onOpen={(id) => open({ kind: "detail", id })}
-              onAdd={() => open({ kind: "create", day: today })}
-            />
+            <>
+              <MembershipList
+                rows={rows} filter={filter} search={search} disabled={databaseUnavailable}
+                onFilter={setFilter} onSearch={setSearch} onOpen={(id) => open({ kind: "detail", id })}
+                onAdd={() => open({ kind: "create", day: today })}
+              />
+              {!databaseUnavailable && <MembershipSpending memberships={memberships} today={today} />}
+            </>
           )}
         </div>
       </main>
