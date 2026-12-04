@@ -126,7 +126,7 @@ export function Calendar({
       </div>
       <div className="calendar-legend" aria-label="Leyenda del calendario">
         {Object.entries(eventLabels).map(([kind, label]) => (
-          <span key={kind}><i className={`legend-dot event-${kind}`} aria-hidden />{label}</span>
+          <span key={kind} className={`event-label event-${kind}`}>{label}</span>
         ))}
       </div>
     </section>

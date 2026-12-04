@@ -80,8 +80,10 @@ function Agenda({
               <li key={event.membership.id + event.kind}>
                 <button type="button" className="agenda-entry" onClick={() => onEvent(event)}>
                   <MembershipMark name={event.membership.name} />
-                  <span className="agenda-entry-main"><strong>{event.membership.name}</strong><small>{eventLabels[event.kind]}</small></span>
-                  <i className={`legend-dot event-${event.kind}`} aria-hidden />
+                  <span className="agenda-entry-main">
+                    <strong>{event.membership.name}</strong>
+                    <small className={`event-label event-${event.kind}`}>{eventLabels[event.kind]}</small>
+                  </span>
                 </button>
               </li>
             ))}
